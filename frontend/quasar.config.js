@@ -66,6 +66,11 @@ export default defineConfig((/* ctx */) => {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#devserver
     devServer: {
+      proxy: {
+       '/api': {
+          target: 'http://127.0.0.1:3000',
+       },
+    },
       // vueDevtools: true,
       // https: true,
       open: true // opens browser window automatically
