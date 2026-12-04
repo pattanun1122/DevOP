@@ -6,7 +6,8 @@
 
     <q-card class="q-mb-md">
       <q-card-section>
-        <div class="text-h6">Git Workflow (ตัวอย่างขั้นตอนทำงาน)</div>
+        <div class="text-h6">Advanced Git Workflow</div>
+        <div class="text-caption text-grey-7">ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request</div>
         <q-list bordered separator class="q-mt-sm">
           <q-item v-for="(step, index) in gitSteps" :key="index">
             <q-item-section avatar>
@@ -23,7 +24,8 @@
 
     <q-card class="q-mb-md">
       <q-card-section>
-        <div class="text-h6">Docker Concepts (สรุปสั้น ๆ)</div>
+        <div class="text-h6">Advanced Docker</div>
+        <div class="text-caption text-grey-7">ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose</div>
         <q-list bordered separator class="q-mt-sm">
           <q-item v-for="(item, index) in dockerItems" :key="index">
             <q-item-section>
@@ -59,14 +61,20 @@
         <q-banner v-else-if="apiError" class="bg-red-1 text-red-9" role="alert">
           {{ apiError }}
         </q-banner>
-        <q-list v-else-if="apiData" bordered separator class="q-mt-sm">
-          <q-item v-for="(item, key) in apiData" :key="key">
+        <div v-else-if="apiData" class="q-mt-sm">
+          <q-banner class="bg-blue-1 text-blue-10 q-mb-sm">
+            <div><strong>ชื่อ-นามสกุล:</strong> {{ apiData.student.fullName }}</div>
+            <div><strong>รหัสนักศึกษา:</strong> {{ apiData.student.studentId }}</div>
+          </q-banner>
+          <q-list bordered separator>
+          <q-item v-for="(item, key) in apiData.items" :key="key">
             <q-item-section>
               <q-item-label>{{ item.title }}</q-item-label>
               <q-item-label caption>{{ item.detail }}</q-item-label>
             </q-item-section>
           </q-item>
-        </q-list>
+          </q-list>
+        </div>
 
         <q-btn
           class="q-mt-md"
@@ -103,7 +111,7 @@ const gitSteps = [
   },
   {
     title: 'push ขึ้น GitHub',
-    detail: 'ใช้ git push -u origin feature/quasar-demo แล้วเปิด Pull Request',
+    detail: 'ใช้ feature/add-express-backend-integration แล้วตรวจการเปลี่ยนแปลงผ่าน Pull Request',
   },
 ]
 
@@ -118,7 +126,7 @@ const dockerItems = [
   },
   {
     title: 'Volume',
-    detail: 'เก็บข้อมูลให้คงอยู่แยกจากวงจรชีวิตของ container เช่น ไฟล์อัปโหลดของ backend',
+    detail: 'เก็บ log ของ backend ให้คงอยู่หลัง container หยุดหรือสร้างใหม่',
   },
   {
     title: 'Network',
