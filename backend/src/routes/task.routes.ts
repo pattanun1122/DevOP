@@ -31,8 +31,14 @@ router.post('/', async (req, res) => {
   res.status(201).json({ data: task })
 })
 
-router.get('/', async (_req, res) => {
-  const tasks = await prisma.task.findMany({ orderBy: { createdAt: 'desc' } })
+router.get('/', async (req, res) => {
+  const q = typeof req.query.q === 'string' ? req.query.q.trim() : ''
+  const tasks = await prisma.task.findMany({
+    where: q
+      ? { title: { contains: q, mode: 'insensitive' } }
+      : undefined,
+    orderBy: { createdAt: 'desc' },
+  })
   res.json({ data: tasks })
 })
 
